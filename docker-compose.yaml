@@ -1,0 +1,30 @@
+services:
+  apache:
+    build: ./apache
+    image: apache-httpd:2.2.0
+    container_name: apache
+    volumes:
+      - ./apache/html:/usr/local/apache2/htdocs
+    ports:
+      - "8080:80"
+    networks:
+      apache_net:
+        ipv4_address: 192.168.10.67
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    volumes:
+      - ./attacker/files:/lab
+    command: ["sleep", "infinity"]
+    networks:
+      apache_net:
+        ipv4_address: 192.168.10.66
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+networks:
+  apache_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.10.0/24

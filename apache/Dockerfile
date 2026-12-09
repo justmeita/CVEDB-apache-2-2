@@ -43,6 +43,8 @@ ENV PATH="${APACHE_PREFIX}/bin:${PATH}"
 
 WORKDIR ${APACHE_PREFIX}
 
+COPY "./config-files/httpd.conf" "${APACHE_PREFIX}/conf/"
+
 EXPOSE 80
 
 CMD ["httpd", "-DFOREGROUND"]

